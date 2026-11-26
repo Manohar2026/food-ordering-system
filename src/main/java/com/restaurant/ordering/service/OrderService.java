@@ -76,16 +76,19 @@ public class OrderService {
         return toResponse(order);
     }
 
+    @Transactional(readOnly = true)
     public java.util.List<OrderResponse> getAllOrders() {
         return orderRepository.findAll().stream()
                 .map(this::toResponse)
                 .toList();
     }
 
+    @Transactional(readOnly = true)
     public OrderResponse getOrderById(Long orderId) {
         return toResponse(findOrder(orderId));
     }
 
+    @Transactional
     public OrderResponse updateStatus(Long orderId, OrderStatus newStatus) {
         Order order = findOrder(orderId);
 

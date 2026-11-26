@@ -9,6 +9,7 @@ import com.restaurant.ordering.repository.ProductRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
@@ -24,6 +25,7 @@ public class ProductService {
         this.categoryRepository = categoryRepository;
     }
 
+    @Transactional
     public ProductResponse createProduct(ProductRequest request) {
         Category category = findCategory(request.categoryId());
         Product product = new Product(request.name(), request.price(), category);
@@ -44,11 +46,13 @@ public class ProductService {
         return toResponse(product);
     }
 
+    @Transactional
     public void removeProduct(Long id) {
         Product product = findProduct(id);
         productRepository.delete(product);
     }
 
+    @Transactional
     public ProductResponse setAvailability(Long id, boolean available) {
         Product product = findProduct(id);
         product.setAvailable(available);
@@ -56,6 +60,7 @@ public class ProductService {
         return toResponse(product);
     }
 
+    @Transactional(readOnly = true)
     public List<ProductResponse> getAllProducts(Long categoryId) {
         List<Product> products = (categoryId != null)
                 ? productRepository.findByCategoryId(categoryId)

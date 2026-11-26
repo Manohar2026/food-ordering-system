@@ -33,6 +33,7 @@ public class CartService {
         return toResponse(cart);
     }
 
+    @Transactional(readOnly = true)
     public CartResponse getCart(Long cartId) {
         return toResponse(findCart(cartId));
     }
@@ -79,6 +80,7 @@ public class CartService {
         return toResponse(cart);
     }
 
+    @Transactional
     public CartResponse removeItem(Long cartId, Long itemId) {
         Cart cart = findCart(cartId);
         CartItem item = findItem(cart, itemId);
