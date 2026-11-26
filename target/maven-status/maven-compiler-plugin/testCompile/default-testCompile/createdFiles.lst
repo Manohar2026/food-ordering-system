@@ -1,0 +1,4 @@
+com\restaurant\ordering\service\ProductServiceTest.class
+com\restaurant\ordering\service\CartServiceTest.class
+com\restaurant\ordering\service\CategoryServiceTest.class
+com\restaurant\ordering\service\OrderServiceTest.class
