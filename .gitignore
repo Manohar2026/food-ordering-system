@@ -1,0 +1,24 @@
+# Maven build output
+target/
+
+# IntelliJ IDEA and other IDE files
+.idea/
+*.iml
+.vscode/
+
+# Node.js dependencies and build output
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+
+# Logs and operating-system files
+*.log
+.DS_Store
+Thumbs.db
