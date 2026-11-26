@@ -41,13 +41,19 @@ function MenuManagement() {
   // Every mutation re-fetches both lists afterward, so the table/list
   // shown to staff always reflects the backend's current state.
   async function createCategory(name) {
-    await apiPost('/categories', { name })
-    await refresh()
+    const createdCategory = await apiPost('/categories', { name })
+    setCategories((currentCategories) => [...currentCategories, createdCategory])
+    setError('')
+    return createdCategory
   }
 
   async function updateCategory(id, name) {
-    await apiPut(`/categories/${id}`, { name })
-    await refresh()
+    const updatedCategory = await apiPut(`/categories/${id}`, { name })
+    setCategories((currentCategories) =>
+      currentCategories.map((category) => (category.id === id ? updatedCategory : category)),
+    )
+    setError('')
+    return updatedCategory
   }
 
   async function createProduct(payload) {

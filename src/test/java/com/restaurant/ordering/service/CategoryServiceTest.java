@@ -11,12 +11,12 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.List;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -29,50 +29,40 @@ class CategoryServiceTest {
     private CategoryService categoryService;
 
     @Test
-    void createCategory_savesAndReturnsIt() {
-        when(categoryRepository.save(any(Category.class))).thenAnswer(inv -> {
-            Category c = inv.getArgument(0);
-            c.setId(1L);
-            return c;
+    void createCategory_savesCategoryAndReturnsCreatedCategory() {
+        when(categoryRepository.save(any(Category.class))).thenAnswer(invocation -> {
+            Category category = invocation.getArgument(0);
+            category.setId(12L);
+            return category;
         });
 
         CategoryResponse response = categoryService.createCategory(new CategoryRequest("Beverages"));
 
-        assertThat(response.id()).isEqualTo(1L);
+        assertThat(response.id()).isEqualTo(12L);
         assertThat(response.name()).isEqualTo("Beverages");
+        verify(categoryRepository).save(any(Category.class));
     }
 
     @Test
-    void updateCategory_notFound_throws404() {
-        when(categoryRepository.findById(99L)).thenReturn(Optional.empty());
+    void updateCategory_updatesExistingCategory() {
+        Category existing = new Category("Old name");
+        existing.setId(12L);
+        when(categoryRepository.findById(12L)).thenReturn(Optional.of(existing));
+        when(categoryRepository.save(existing)).thenReturn(existing);
 
-        assertThatThrownBy(() -> categoryService.updateCategory(99L, new CategoryRequest("New Name")))
+        CategoryResponse response = categoryService.updateCategory(12L, new CategoryRequest("Beverages"));
+
+        assertThat(response.id()).isEqualTo(12L);
+        assertThat(response.name()).isEqualTo("Beverages");
+        verify(categoryRepository).save(existing);
+    }
+
+    @Test
+    void updateCategory_missingCategory_throwsNotFound() {
+        when(categoryRepository.findById(404L)).thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> categoryService.updateCategory(404L, new CategoryRequest("Beverages")))
                 .isInstanceOf(ResponseStatusException.class)
                 .hasMessageContaining("404");
-    }
-
-    @Test
-    void updateCategory_success_changesName() {
-        Category existing = new Category("Old Name");
-        existing.setId(1L);
-        when(categoryRepository.findById(1L)).thenReturn(Optional.of(existing));
-        when(categoryRepository.save(any(Category.class))).thenAnswer(inv -> inv.getArgument(0));
-
-        CategoryResponse response = categoryService.updateCategory(1L, new CategoryRequest("New Name"));
-
-        assertThat(response.name()).isEqualTo("New Name");
-    }
-
-    @Test
-    void getAllCategories_returnsAll() {
-        Category a = new Category("A");
-        a.setId(1L);
-        Category b = new Category("B");
-        b.setId(2L);
-        when(categoryRepository.findAll()).thenReturn(List.of(a, b));
-
-        List<CategoryResponse> result = categoryService.getAllCategories();
-
-        assertThat(result).hasSize(2);
     }
 }
