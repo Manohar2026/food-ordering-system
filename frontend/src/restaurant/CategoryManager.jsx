@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-function CategoryManager({ categories, onCreate, onUpdate }) {
+function CategoryManager({ categories, onCreate, onUpdate, onDelete }) {
   const [name, setName] = useState('')
   const [editingId, setEditingId] = useState(null)
   const [editingName, setEditingName] = useState('')
@@ -31,6 +31,24 @@ function CategoryManager({ categories, onCreate, onUpdate }) {
   function cancelEdit() {
     setEditingId(null)
     setEditingName('')
+  }
+
+  async function handleDelete(category) {
+    const confirmed = window.confirm(
+      `Delete category "${category.name}"? Categories can only be deleted when they contain no products.`,
+    )
+    if (!confirmed || submitting) return
+
+    setSubmitting(true)
+    setFormError('')
+    try {
+      await onDelete(category.id)
+      if (editingId === category.id) cancelEdit()
+    } catch (err) {
+      setFormError(err.message)
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   async function handleUpdate(e) {
@@ -73,9 +91,24 @@ function CategoryManager({ categories, onCreate, onUpdate }) {
             ) : (
               <>
                 <span>{category.name}</span>
-                <button className="secondary-btn" onClick={() => startEdit(category)}>
-                  Edit
-                </button>
+                <div className="row-actions">
+                  <button
+                    type="button"
+                    className="secondary-btn"
+                    onClick={() => startEdit(category)}
+                    disabled={submitting}
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    className="remove-btn"
+                    onClick={() => handleDelete(category)}
+                    disabled={submitting}
+                  >
+                    Delete
+                  </button>
+                </div>
               </>
             )}
           </li>

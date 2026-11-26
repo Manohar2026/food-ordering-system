@@ -121,6 +121,7 @@ All endpoints are served by the Spring Boot backend on port 8080. Request and re
 | Categories | GET | /api/categories | List categories |
 | Categories | POST | /api/categories | Create a category |
 | Categories | PUT | /api/categories/{id} | Rename a category |
+| Categories | DELETE | /api/categories/{id} | Delete an empty category (blocked while products belong to it) |
 | Products | GET | /api/products | List products |
 | Products | GET | /api/products?categoryId={id} | List products in a category |
 | Products | POST | /api/products | Create a product |

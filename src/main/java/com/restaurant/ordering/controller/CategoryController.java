@@ -34,4 +34,10 @@ public class CategoryController {
     public List<CategoryResponse> getAll() {
         return categoryService.getAllCategories();
     }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        categoryService.deleteCategory(id);
+    }
 }

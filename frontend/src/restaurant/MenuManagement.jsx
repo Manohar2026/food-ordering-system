@@ -56,6 +56,12 @@ function MenuManagement() {
     return updatedCategory
   }
 
+  async function deleteCategory(id) {
+    await apiDelete(`/categories/${id}`)
+    setCategories((currentCategories) => currentCategories.filter((category) => category.id !== id))
+    setError('')
+  }
+
   async function createProduct(payload) {
     await apiPost('/products', payload)
     await refresh()
@@ -83,7 +89,12 @@ function MenuManagement() {
   return (
     <div className="menu-management">
       {error && <p className="error">{error}</p>}
-      <CategoryManager categories={categories} onCreate={createCategory} onUpdate={updateCategory} />
+      <CategoryManager
+        categories={categories}
+        onCreate={createCategory}
+        onUpdate={updateCategory}
+        onDelete={deleteCategory}
+      />
       <ProductManager
         categories={categories}
         products={products}

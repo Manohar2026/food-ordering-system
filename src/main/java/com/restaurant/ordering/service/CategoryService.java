@@ -4,6 +4,7 @@ import com.restaurant.ordering.dto.CategoryRequest;
 import com.restaurant.ordering.dto.CategoryResponse;
 import com.restaurant.ordering.entity.Category;
 import com.restaurant.ordering.repository.CategoryRepository;
+import com.restaurant.ordering.repository.ProductRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,9 +16,11 @@ import java.util.List;
 public class CategoryService {
 
     private final CategoryRepository categoryRepository;
+    private final ProductRepository productRepository;
 
-    public CategoryService(CategoryRepository categoryRepository) {
+    public CategoryService(CategoryRepository categoryRepository, ProductRepository productRepository) {
         this.categoryRepository = categoryRepository;
+        this.productRepository = productRepository;
     }
 
     @Transactional
@@ -34,6 +37,19 @@ public class CategoryService {
         category.setName(request.name());
         categoryRepository.save(category);
         return toResponse(category);
+    }
+
+    @Transactional
+    public void deleteCategory(Long id) {
+        Category category = categoryRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Category not found: " + id));
+
+        if (!productRepository.findByCategoryId(id).isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "This category still contains products. Move or delete its products before deleting the category.");
+        }
+
+        categoryRepository.delete(category);
     }
 
     @Transactional(readOnly = true)
