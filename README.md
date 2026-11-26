@@ -55,6 +55,7 @@ restaurant-ordering/
 │   │   └── restaurant/       # Staff screens
 │   ├── package.json
 │   └── vite.config.js
+├── .github/workflows/        # CI checks
 ├── pom.xml
 └── README.md
 ~~~
@@ -108,6 +109,8 @@ Run frontend linting and a production build from the frontend directory:
 npm run lint
 npm run build
 ~~~
+
+GitHub Actions runs the backend tests and frontend lint/build checks on pushes to main and pull requests targeting main.
 
 ## REST API overview
 
