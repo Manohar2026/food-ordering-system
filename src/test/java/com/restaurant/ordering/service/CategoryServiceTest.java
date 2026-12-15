@@ -42,8 +42,8 @@ class CategoryServiceTest {
 
         CategoryResponse response = categoryService.createCategory(new CategoryRequest("Beverages"));
 
-        assertThat(response.id()).isEqualTo(12L);
-        assertThat(response.name()).isEqualTo("Beverages");
+        assertThat(response.getId()).isEqualTo(12L);
+        assertThat(response.getName()).isEqualTo("Beverages");
         verify(categoryRepository).save(any(Category.class));
     }
 
@@ -56,8 +56,8 @@ class CategoryServiceTest {
 
         CategoryResponse response = categoryService.updateCategory(12L, new CategoryRequest("Beverages"));
 
-        assertThat(response.id()).isEqualTo(12L);
-        assertThat(response.name()).isEqualTo("Beverages");
+        assertThat(response.getId()).isEqualTo(12L);
+        assertThat(response.getName()).isEqualTo("Beverages");
         verify(categoryRepository).save(existing);
     }
 

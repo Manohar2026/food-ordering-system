@@ -39,7 +39,7 @@ public class ProductController {
 
     @PatchMapping("/{id}/availability")
     public ProductResponse setAvailability(@PathVariable Long id, @Valid @RequestBody AvailabilityRequest request) {
-        return productService.setAvailability(id, request.available());
+        return productService.setAvailability(id, request.getAvailable());
     }
 
     // Menu retrieval. Optional categoryId filters by category;

@@ -60,9 +60,9 @@ class CartServiceTest {
 
         CartResponse response = cartService.addItem(1L, new CartItemRequest(10L, 2));
 
-        assertThat(response.items()).hasSize(1);
-        assertThat(response.items().get(0).quantity()).isEqualTo(2);
-        assertThat(response.total()).isEqualByComparingTo("200.00");
+        assertThat(response.getItems()).hasSize(1);
+        assertThat(response.getItems().get(0).getQuantity()).isEqualTo(2);
+        assertThat(response.getTotal()).isEqualByComparingTo("200.00");
     }
 
     @Test
@@ -93,8 +93,8 @@ class CartServiceTest {
 
         CartResponse response = cartService.addItem(1L, new CartItemRequest(10L, 2));
 
-        assertThat(response.items()).hasSize(1);
-        assertThat(response.items().get(0).quantity()).isEqualTo(3);
+        assertThat(response.getItems()).hasSize(1);
+        assertThat(response.getItems().get(0).getQuantity()).isEqualTo(3);
     }
 
     @Test
@@ -128,7 +128,7 @@ class CartServiceTest {
 
         CartResponse response = cartService.removeItem(1L, 100L);
 
-        assertThat(response.items()).isEmpty();
+        assertThat(response.getItems()).isEmpty();
     }
 
     @Test

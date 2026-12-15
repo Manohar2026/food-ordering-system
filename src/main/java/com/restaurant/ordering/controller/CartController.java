@@ -37,7 +37,7 @@ public class CartController {
     @PutMapping("/{cartId}/items/{itemId}")
     public CartResponse updateQuantity(@PathVariable Long cartId, @PathVariable Long itemId,
                                         @Valid @RequestBody UpdateQuantityRequest request) {
-        return cartService.updateQuantity(cartId, itemId, request.quantity());
+        return cartService.updateQuantity(cartId, itemId, request.getQuantity());
     }
 
     @DeleteMapping("/{cartId}/items/{itemId}")

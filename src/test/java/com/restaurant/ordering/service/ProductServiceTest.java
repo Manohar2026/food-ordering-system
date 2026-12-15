@@ -53,10 +53,10 @@ class ProductServiceTest {
         ProductResponse response = productService.createProduct(
                 new ProductRequest("Cold Coffee", new BigDecimal("120.00"), 1L, null));
 
-        assertThat(response.id()).isEqualTo(10L);
-        assertThat(response.name()).isEqualTo("Cold Coffee");
-        assertThat(response.available()).isTrue();
-        assertThat(response.categoryId()).isEqualTo(1L);
+        assertThat(response.getId()).isEqualTo(10L);
+        assertThat(response.getName()).isEqualTo("Cold Coffee");
+        assertThat(response.isAvailable()).isTrue();
+        assertThat(response.getCategoryId()).isEqualTo(1L);
     }
 
     @Test
@@ -78,7 +78,7 @@ class ProductServiceTest {
 
         ProductResponse response = productService.setAvailability(10L, false);
 
-        assertThat(response.available()).isFalse();
+        assertThat(response.isAvailable()).isFalse();
     }
 
     @Test

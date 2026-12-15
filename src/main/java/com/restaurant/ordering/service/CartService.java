@@ -41,9 +41,9 @@ public class CartService {
     @Transactional
     public CartResponse addItem(Long cartId, CartItemRequest request) {
         Cart cart = findCart(cartId);
-        Product product = productRepository.findById(request.productId())
+        Product product = productRepository.findById(request.getProductId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
-                        "Product not found: " + request.productId()));
+                        "Product not found: " + request.getProductId()));
 
         if (!product.isAvailable()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
@@ -56,9 +56,9 @@ public class CartService {
 
         if (existing.isPresent()) {
             CartItem item = existing.get();
-            item.setQuantity(item.getQuantity() + request.quantity());
+            item.setQuantity(item.getQuantity() + request.getQuantity());
         } else {
-            cart.getItems().add(new CartItem(cart, product, request.quantity()));
+            cart.getItems().add(new CartItem(cart, product, request.getQuantity()));
         }
 
         cartRepository.save(cart);

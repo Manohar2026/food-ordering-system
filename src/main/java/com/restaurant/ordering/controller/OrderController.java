@@ -22,7 +22,7 @@ public class OrderController {
     @PostMapping("/api/carts/{cartId}/place-order")
     @ResponseStatus(HttpStatus.CREATED)
     public OrderResponse placeOrder(@PathVariable Long cartId, @Valid @RequestBody PlaceOrderRequest request) {
-        return orderService.placeOrder(cartId, request.customerMobileNumber());
+        return orderService.placeOrder(cartId, request.getCustomerMobileNumber());
     }
 
     // Restaurant staff order management.
@@ -38,6 +38,6 @@ public class OrderController {
 
     @PatchMapping("/api/orders/{orderId}/status")
     public OrderResponse updateStatus(@PathVariable Long orderId, @Valid @RequestBody OrderStatusUpdateRequest request) {
-        return orderService.updateStatus(orderId, request.status());
+        return orderService.updateStatus(orderId, request.getStatus());
     }
 }

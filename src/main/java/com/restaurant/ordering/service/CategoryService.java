@@ -25,7 +25,7 @@ public class CategoryService {
 
     @Transactional
     public CategoryResponse createCategory(CategoryRequest request) {
-        Category category = new Category(request.name());
+        Category category = new Category(request.getName());
         categoryRepository.save(category);
         return toResponse(category);
     }
@@ -34,7 +34,7 @@ public class CategoryService {
     public CategoryResponse updateCategory(Long id, CategoryRequest request) {
         Category category = categoryRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Category not found: " + id));
-        category.setName(request.name());
+        category.setName(request.getName());
         categoryRepository.save(category);
         return toResponse(category);
     }

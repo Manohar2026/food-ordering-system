@@ -27,9 +27,9 @@ public class ProductService {
 
     @Transactional
     public ProductResponse createProduct(ProductRequest request) {
-        Category category = findCategory(request.categoryId());
-        Product product = new Product(request.name(), request.price(), category);
-        product.setImageUrl(request.imageUrl());
+        Category category = findCategory(request.getCategoryId());
+        Product product = new Product(request.getName(), request.getPrice(), category);
+        product.setImageUrl(request.getImageUrl());
         productRepository.save(product);
         return toResponse(product);
     }
@@ -37,11 +37,11 @@ public class ProductService {
     @Transactional
     public ProductResponse updateProduct(Long id, ProductRequest request) {
         Product product = findProduct(id);
-        Category category = findCategory(request.categoryId());
-        product.setName(request.name());
-        product.setPrice(request.price());
+        Category category = findCategory(request.getCategoryId());
+        product.setName(request.getName());
+        product.setPrice(request.getPrice());
         product.setCategory(category);
-        product.setImageUrl(request.imageUrl());
+        product.setImageUrl(request.getImageUrl());
         productRepository.save(product);
         return toResponse(product);
     }

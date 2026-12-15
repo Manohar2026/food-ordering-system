@@ -2,7 +2,24 @@ package com.restaurant.ordering.dto;
 
 import jakarta.validation.constraints.NotNull;
 
-public record AvailabilityRequest(
-        @NotNull(message = "Available flag is required") Boolean available
-) {
+public class AvailabilityRequest {
+
+    @NotNull(message = "Available flag is required")
+    private Boolean available;
+
+    public AvailabilityRequest() {
+    }
+
+    public AvailabilityRequest(Boolean available) {
+        this.available = available;
+    }
+
+    public Boolean getAvailable() {
+        return available;
+    }
+
+    public void setAvailable(Boolean available) {
+        this.available = available;
+    }
+
 }

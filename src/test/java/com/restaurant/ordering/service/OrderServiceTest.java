@@ -62,23 +62,23 @@ class OrderServiceTest {
         OrderResponse response = orderService.placeOrder(1L, "9876543210");
 
         // order number generated
-        assertThat(response.orderNumber()).startsWith("ORD-");
+        assertThat(response.getOrderNumber()).startsWith("ORD-");
 
         // customer mobile number stored
-        assertThat(response.customerMobileNumber()).isEqualTo("9876543210");
+        assertThat(response.getCustomerMobileNumber()).isEqualTo("9876543210");
 
         // status set to PLACED
-        assertThat(response.status()).isEqualTo(OrderStatus.PLACED);
+        assertThat(response.getStatus()).isEqualTo(OrderStatus.PLACED);
 
         // item snapshot: product name/price/quantity captured, not a live reference
-        assertThat(response.items()).hasSize(1);
-        assertThat(response.items().get(0).productName()).isEqualTo("Cold Coffee");
-        assertThat(response.items().get(0).unitPrice()).isEqualByComparingTo("100.00");
-        assertThat(response.items().get(0).quantity()).isEqualTo(2);
-        assertThat(response.items().get(0).subtotal()).isEqualByComparingTo("200.00");
+        assertThat(response.getItems()).hasSize(1);
+        assertThat(response.getItems().get(0).getProductName()).isEqualTo("Cold Coffee");
+        assertThat(response.getItems().get(0).getUnitPrice()).isEqualByComparingTo("100.00");
+        assertThat(response.getItems().get(0).getQuantity()).isEqualTo(2);
+        assertThat(response.getItems().get(0).getSubtotal()).isEqualByComparingTo("200.00");
 
         // total computed correctly
-        assertThat(response.totalAmount()).isEqualByComparingTo("200.00");
+        assertThat(response.getTotalAmount()).isEqualByComparingTo("200.00");
 
         // cart is cleared after a successful order
         verify(cartRepository).delete(cart);
@@ -132,7 +132,7 @@ class OrderServiceTest {
         List<OrderResponse> result = orderService.getAllOrders();
 
         assertThat(result).hasSize(1);
-        assertThat(result.get(0).orderNumber()).isEqualTo("ORD-AAAA1111");
+        assertThat(result.get(0).getOrderNumber()).isEqualTo("ORD-AAAA1111");
     }
 
     @Test
@@ -162,7 +162,7 @@ class OrderServiceTest {
 
         OrderResponse response = orderService.updateStatus(1L, OrderStatus.PREPARING);
 
-        assertThat(response.status()).isEqualTo(OrderStatus.PREPARING);
+        assertThat(response.getStatus()).isEqualTo(OrderStatus.PREPARING);
     }
 
     @Test
@@ -173,7 +173,7 @@ class OrderServiceTest {
 
         OrderResponse response = orderService.updateStatus(1L, OrderStatus.READY);
 
-        assertThat(response.status()).isEqualTo(OrderStatus.READY);
+        assertThat(response.getStatus()).isEqualTo(OrderStatus.READY);
     }
 
     @Test
@@ -184,7 +184,7 @@ class OrderServiceTest {
 
         OrderResponse response = orderService.updateStatus(1L, OrderStatus.COMPLETED);
 
-        assertThat(response.status()).isEqualTo(OrderStatus.COMPLETED);
+        assertThat(response.getStatus()).isEqualTo(OrderStatus.COMPLETED);
     }
 
     @Test
